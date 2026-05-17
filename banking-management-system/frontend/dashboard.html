@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Banking Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏦 Banking System</h2>
+                <p id="userName">Welcome, User</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-section="overview">
+                    <span>📊</span> Overview
+                </a>
+                <a href="#" class="nav-link" data-section="accounts">
+                    <span>💳</span> My Accounts
+                </a>
+                <a href="#" class="nav-link" data-section="transactions">
+                    <span>📝</span> Transactions
+                </a>
+                <a href="#" class="nav-link" data-section="transfer">
+                    <span>💸</span> Transfer
+                </a>
+                <a href="#" class="nav-link" data-section="loans">
+                    <span>💰</span> Loans
+                </a>
+                <a href="#" class="nav-link" data-section="emi">
+                    <span>🧮</span> EMI Calculator
+                </a>
+                <a href="../backend/auth/logout.php" class="nav-link logout">
+                    <span>🚪</span> Logout
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <h1>Dashboard Overview</h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💳</div>
+                        <div class="stat-info">
+                            <h3>Total Accounts</h3>
+                            <p id="totalAccounts">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3>Total Balance</h3>
+                            <p id="totalBalance">₹0.00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-info">
+                            <h3>Recent Transactions</h3>
+                            <p id="recentTransactions">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3>Active Loans</h3>
+                            <p id="activeLoans">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="showSection('accounts')">Create Account</button>
+                        <button class="btn btn-success" onclick="showSection('transfer')">Transfer Money</button>
+                        <button class="btn btn-info" onclick="showSection('loans')">Apply for Loan</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Accounts Section -->
+            <section id="accounts" class="content-section">
+                <h1>My Accounts</h1>
+                
+                <div class="accounts-header">
+                    <button class="btn btn-primary" onclick="showCreateAccountModal()">+ Create New Account</button>
+                </div>
+                
+                <div id="accountsList" class="accounts-list">
+                    <!-- Accounts will be loaded here -->
+                </div>
+            </section>
+            
+            <!-- Transactions Section -->
+            <section id="transactions" class="content-section">
+                <h1>Transaction History</h1>
+                
+                <div class="transactions-header">
+                    <select id="transactionAccount" class="form-control">
+                        <option value="">Select Account</option>
+                    </select>
+                </div>
+                
+                <div id="transactionsList" class="transactions-table">
+                    <!-- Transactions will be loaded here -->
+                </div>
+            </section>
+            
+            <!-- Transfer Section -->
+            <section id="transfer" class="content-section">
+                <h1>Transfer Money</h1>
+                
+                <form id="transferForm" class="transfer-form">
+                    <div class="form-group">
+                        <label for="fromAccount">From Account</label>
+                        <select id="fromAccount" name="from_account" required>
+                            <option value="">Select Account</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="toAccount">To Account Number</label>
+                        <input type="text" id="toAccount" name="to_account" required placeholder="Enter destination account number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transferAmount">Amount</label>
+                        <input type="number" id="transferAmount" name="amount" required min="1" step="0.01" placeholder="Enter amount">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transferDescription">Description</label>
+                        <textarea id="transferDescription" name="description" rows="3" placeholder="Enter description (optional)"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Transfer Money</button>
+                </form>
+            </section>
+            
+            <!-- Loans Section -->
+            <section id="loans" class="content-section">
+                <h1>Loan Management</h1>
+                
+                <div class="loans-header">
+                    <button class="btn btn-primary" onclick="showApplyLoanModal()">+ Apply for Loan</button>
+                </div>
+                
+                <div id="loansList" class="loans-list">
+                    <!-- Loans will be loaded here -->
+                </div>
+            </section>
+            
+            <!-- EMI Calculator Section -->
+            <section id="emi" class="content-section">
+                <h1>EMI Calculator</h1>
+                
+                <form id="emiForm" class="emi-form">
+                    <div class="form-group">
+                        <label for="loanAmount">Loan Amount (₹)</label>
+                        <input type="number" id="loanAmount" name="loan_amount" required min="1000" step="100" placeholder="Enter loan amount">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interestRate">Interest Rate (%)</label>
+                        <input type="number" id="interestRate" name="interest_rate" required min="1" step="0.1" placeholder="Enter interest rate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tenureMonths">Tenure (Months)</label>
+                        <input type="number" id="tenureMonths" name="tenure_months" required min="1" max="360" placeholder="Enter tenure in months">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Calculate EMI</button>
+                </form>
+                
+                <div id="emiResult" class="emi-result">
+                    <!-- EMI result will be displayed here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Create Account Modal -->
+    <div id="createAccountModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Account</h2>
+                <button class="close-btn" onclick="closeModal('createAccountModal')">&times;</button>
+            </div>
+            
+            <form id="createAccountForm">
+                <div class="form-group">
+                    <label for="accountType">Account Type</label>
+                    <select id="accountType" name="account_type" required>
+                        <option value="savings">Savings Account</option>
+                        <option value="current">Current Account</option>
+                        <option value="fixed_deposit">Fixed Deposit</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="accountName">Account Name</label>
+                    <input type="text" id="accountName" name="account_name" required placeholder="Enter account name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="initialBalance">Initial Balance (₹)</label>
+                    <input type="number" id="initialBalance" name="initial_balance" min="0" step="0.01" value="0" placeholder="Enter initial balance">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Apply Loan Modal -->
+    <div id="applyLoanModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Apply for Loan</h2>
+                <button class="close-btn" onclick="closeModal('applyLoanModal')">&times;</button>
+            </div>
+            
+            <form id="applyLoanForm">
+                <div class="form-group">
+                    <label for="loanAccount">Select Account</label>
+                    <select id="loanAccount" name="account_number" required>
+                        <option value="">Select Account</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loanType">Loan Type</label>
+                    <select id="loanType" name="loan_type" required>
+                        <option value="personal">Personal Loan (12%)</option>
+                        <option value="home">Home Loan (8.5%)</option>
+                        <option value="education">Education Loan (9%)</option>
+                        <option value="car">Car Loan (10%)</option>
+                        <option value="business">Business Loan (14%)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loanAmount">Loan Amount (₹)</label>
+                    <input type="number" id="loanAmount" name="loan_amount" required min="1000" step="100" placeholder="Enter loan amount">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loanTenure">Tenure (Months)</label>
+                    <input type="number" id="loanTenure" name="tenure_months" required min="1" max="360" placeholder="Enter tenure in months">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loanPurpose">Purpose</label>
+                    <textarea id="loanPurpose" name="purpose" rows="3" placeholder="Enter loan purpose"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Apply for Loan</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="alert" class="alert"></div>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>

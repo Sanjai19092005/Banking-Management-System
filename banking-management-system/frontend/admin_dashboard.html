@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Banking Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container admin-dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏦 Admin Panel</h2>
+                <p id="adminName">Welcome, Admin</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-section="admin-overview">
+                    <span>📊</span> Overview
+                </a>
+                <a href="#" class="nav-link" data-section="admin-customers">
+                    <span>👥</span> Customers
+                </a>
+                <a href="#" class="nav-link" data-section="admin-loans">
+                    <span>💰</span> Loan Approvals
+                </a>
+                <a href="#" class="nav-link" data-section="admin-transactions">
+                    <span>📝</span> Transactions
+                </a>
+                <a href="../backend/auth/logout.php" class="nav-link logout">
+                    <span>🚪</span> Logout
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Admin Overview Section -->
+            <section id="admin-overview" class="content-section active">
+                <h1>Admin Dashboard</h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3>Total Users</h3>
+                            <p id="totalUsers">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">💳</div>
+                        <div class="stat-info">
+                            <h3>Total Accounts</h3>
+                            <p id="totalAccounts">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3>Total Balance</h3>
+                            <p id="totalBalance">₹0.00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-info">
+                            <h3>Today's Transactions</h3>
+                            <p id="todayTransactions">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <h3>Pending Loans</h3>
+                            <p id="pendingLoans">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3>Active Loans</h3>
+                            <p id="activeLoans">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-grid">
+                        <div class="activity-card">
+                            <h3>Recent Transactions</h3>
+                            <div id="recentTransactions" class="activity-list">
+                                <!-- Transactions will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="activity-card">
+                            <h3>Recent Loan Applications</h3>
+                            <div id="recentLoans" class="activity-list">
+                                <!-- Loans will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Customers Section -->
+            <section id="admin-customers" class="content-section">
+                <h1>Customer Management</h1>
+                
+                <div class="customers-header">
+                    <div class="search-box">
+                        <input type="text" id="customerSearch" placeholder="Search customers by name, email, or account number...">
+                        <button class="btn btn-primary" onclick="searchCustomers()">Search</button>
+                    </div>
+                    <button class="btn btn-secondary" onclick="loadAllCustomers()">Load All Customers</button>
+                </div>
+                
+                <div id="customersList" class="customers-table">
+                    <!-- Customers will be loaded here -->
+                </div>
+            </section>
+            
+            <!-- Loan Approvals Section -->
+            <section id="admin-loans" class="content-section">
+                <h1>Loan Approvals</h1>
+                
+                <div id="pendingLoansList" class="loans-table">
+                    <!-- Pending loans will be loaded here -->
+                </div>
+            </section>
+            
+            <!-- Transactions Section -->
+            <section id="admin-transactions" class="content-section">
+                <h1>All Transactions</h1>
+                
+                <div id="allTransactionsList" class="transactions-table">
+                    <!-- All transactions will be loaded here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Edit Customer Modal -->
+    <div id="editCustomerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Customer</h2>
+                <button class="close-btn" onclick="closeModal('editCustomerModal')">&times;</button>
+            </div>
+            
+            <form id="editCustomerForm">
+                <input type="hidden" id="editUserId" name="user_id">
+                
+                <div class="form-group">
+                    <label for="editFullName">Full Name</label>
+                    <input type="text" id="editFullName" name="full_name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editPhone">Phone</label>
+                    <input type="tel" id="editPhone" name="phone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="editAddress">Address</label>
+                    <textarea id="editAddress" name="address" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editStatus">Status</label>
+                    <select id="editStatus" name="status">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Update Customer</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="alert" class="alert"></div>
+    
+    <script src="js/admin_script.js"></script>
+</body>
+</html>
